@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Landing Page</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Dancing Script Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #0c0c0c;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .cursive-font {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23333" width="1200" height="600"/><circle cx="300" cy="200" r="80" fill="%23ffbe33" opacity="0.1"/><circle cx="900" cy="400" r="100" fill="%23ffbe33" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Navbar Styles */
+        .navbar-nav .nav-link.active {
+            color: #ffbe33 !important;
+        }
+        
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link i:hover {
+            color: #ffbe33 !important;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e69c00 !important;
+        }
+        
+        /* Carousel Indicators */
+        .carousel-indicators button {
+            background-color: #ffffff;
+            width: 12px;
+            height: 12px;
+            border: 0;
+            border-radius: 50%;
+            margin-right: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-indicators button.active {
+            background-color: #ffbe33;
+            width: 17px;
+            height: 17px;
+        }
+        
+        .carousel-item {
+            min-height: 80vh;
+        }
+        
+        /* Offers Section */
+        .offer-image {
+            width: 150px;
+            height: 150px;
+            border: 5px solid #ffbe33;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .offer-image:hover {
+            transform: scale(1.10);
+        }
+        
+        .offer-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Menu Section */
+        .menu-nav .nav-item .nav-link {
+            color: #222831 !important;
+        }
+        
+        .menu-nav .nav-item .nav-link.active {
+            background-color: #222831 !important;
+            color: #ffffff !important;
+        }
+        
+        .card-image {
+            height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .card-image img {
+            width: 180px;
+        }
+        
+        /* Accordion Styles */
+        .accordion-button {
+            background-color: #222831;
+            color: #fff;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+            background-color: #222831;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: #ffbe33;
+            color: #fff;
+        }
+        
+        .accordion-button::after {
+            filter: brightness(0) invert(1);
+        }
+        
+        .accordion-body {
+            background-color: #222831;
+            color: #fff;
+        }
+        
+        /* Back to Top Button */
+        #backToTopBtn {
+            z-index: 99;
+        }
+        
+        /* Footer */
+        .footer-section {
+            margin-top: 5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section id="home-section" class="hero-section">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+            <div class="container">
+                <a class="navbar-brand fw-bold fs-1 cursive-font" href="#home-section">Savor</a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item mx-3">
+                            <a class="nav-link active fw-medium text-white" href="#home-section">HOME</a>
+                        </li>
+                        <li class="nav-item mx-3">
+                            <a class="nav-link fw-medium text-white" href="#menu-section">MENU</a>
+                        </li>
+                        <li class="nav-item mx-3">
+                            <a class="nav-link fw-medium text-white" href="#about-section">ABOUT</a>
+                        </li>
+                        <li class="nav-item mx-3">
+                            <a class="nav-link fw-medium text-white" href="#book-table-section">BOOKING</a>
+                        </li>
+                        <li class="nav-item mx-3">
+                            <a class="nav-link fw-medium text-white" href="#faq-section">FAQ</a>
+                        </li>
+                    </ul>
+                    
+                    <ul class="navbar-nav d-flex flex-row align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link text-white fs-3 fw-bold" href="#" data-bs-toggle="modal" data-bs-target="#signInModal">
+                                <i class="bi bi-box-arrow-in-right"></i>
+                            </a>
+                        </li>
+                        <li class="nav-item ms-3">
+                            <a class="btn btn-warning text-white py-2 px-5 rounded-pill" href="#book-table-section">Order</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Carousel -->
+        <div class="carousel slide" id="heroCarousel" data-bs-ride="carousel">
+            <div class="carousel-indicators d-flex align-items-center">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="carousel-caption d-flex align-items-center start-0 end-0 text-start h-100 w-100 mb-3">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-12 col-md-6 text-start">
+                                    <h1 class="display-5 fw-bold cursive-font text-warning">Delicious Food</h1>
+                                    <p class="fs-5 text-light">Experience the finest flavors crafted by our expert chefs.</p>
+                                    <a href="#book-table-section" class="btn btn-warning text-light py-2 px-5 rounded-pill">Book Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="carousel-item">
+                    <div class="carousel-caption d-flex align-items-center start-0 end-0 text-start h-100 w-100 mb-3">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-12 col-md-6 text-start">
+                                    <h1 class="display-5 fw-bold cursive-font text-warning">Premium Quality</h1>
+                                    <p class="fs-5 text-light">Only the freshest ingredients from local suppliers.</p>
+                                    <a href="#menu-section" class="btn btn-warning text-light py-2 px-5 rounded-pill">Explore Menu</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="carousel-item">
+                    <div class="carousel-caption d-flex align-items-center start-0 end-0 text-start h-100 w-100 mb-3">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-12 col-md-6 text-start">
+                                    <h1 class="display-5 fw-bold cursive-font text-warning">Unforgettable Experience</h1>
+                                    <p class="fs-5 text-light">Join us for a culinary journey like no other.</p>
+                                    <a href="#about-section" class="btn btn-warning text-light py-2 px-5 rounded-pill">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="container py-5">
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-6 col-12">
+                <div class="card bg-dark text-white p-4 d-flex flex-column flex-md-row align-items-center">
+                    <div class="offer-image border border-warning border-5 rounded-circle overflow-hidden">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23ffbe33' width='200' height='200'/><text x='50%' y='50%' font-size='40' text-anchor='middle' dominant-baseline='middle' fill='%23000'>🍔</text></svg>" alt="Burger Special">
+                    </div>
+                    <div class="ms-md-4 mt-4 mt-md-2">
+                        <h3 class="cursive-font">Special Offer</h3>
+                        <h2 class="display-5 cursive-font">50<span class="fs-5 text-white"> Off</span></h2>
+                        <p class="text-light">Don't miss out on our amazing burger special!</p>
+                        <button class="btn btn-warning text-light py-2 px-4 rounded-pill mt-2">
+                            <i class="bi bi-basket3-fill fs-5 ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 col-12">
+                <div class="card bg-dark text-white p-4 d-flex flex-column flex-md-row align-items-center">
+                    <div class="offer-image border border-warning border-5 rounded-circle overflow-hidden">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23ffbe33' width='200' height='200'/><text x='50%' y='50%' font-size='40' text-anchor='middle' dominant-baseline='middle' fill='%23000'>🍕</text></svg>" alt="Pizza Combo">
+                    </div>
+                    <div class="ms-md-4 mt-4 mt-md-2">
+                        <h3 class="cursive-font">Limited Deal</h3>
+                        <h2 class="display-5 cursive-font">30<span class="fs-5 text-white"> Off</span></h2>
+                        <p class="text-light">Get two pizzas and save 30% on your order!</p>
+                        <button class="btn btn-warning text-light py-2 px-4 rounded-pill mt-2">
+                            <i class="bi bi-basket3-fill fs-5 ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu-section" class="container py-5">
+        <h2 class="text-center display-5 fw-bold cursive-font mb-4">Our Menu</h2>
+        
+        <ul class="nav nav-pills justify-content-center mb-5 menu-nav" id="pills-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link rounded-pill px-4 active" id="pills-burger" data-bs-toggle="pill" data-bs-target="#pills-burger-pane" type="button" role="tab" aria-controls="pills-burger-pane" aria-selected="true">Burgers</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link rounded-pill px-4" id="pills-pizza" data-bs-toggle="pill" data-bs-target="#pills-pizza-pane" type="button" role="tab" aria-controls="pills-pizza-pane" aria-selected="false">Pizzas</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link rounded-pill px-4" id="pills-dessert" data-bs-toggle="pill" data-bs-target="#pills-dessert-pane" type="button" role="tab" aria-controls="pills-dessert-pane" aria-selected="false">Desserts</button>
+            </li>
+        </ul>
+        
+        <div class="tab-content" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-burger-pane" role="tabpanel" aria-labelledby="pills-burger">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    <div class="col">
+                        <div class="card bg-light shadow-sm border-0 rounded-4 overflow-hidden">
+                            <div class="card-image">
+                                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23f0f0f0' width='200' height='200'/><text x='50%' y='50%' font-size='60' text-anchor='middle' dominant-baseline='middle'>🍔</text></svg>" class="img-fluid" alt="Classic Burger">
+                            </div>
+                            <div class="card-body bg-dark text-white">
+                                <h5 class="card-title fw-bold">Classic Burger</h5>
+                                <p class="card-text text-light">Juicy beef patty with fresh lettuce and tomato.</p>
+                            </div>
+                            <div class="card-footer bg-dark text-white d-flex justify-content-between align-items-center border-0">
+                                <span class="fs-5">$12.99</span>
+                                <button class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-basket3-fill fs-5 text-light"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col">
+                        <div class="card bg-light shadow-sm border-0 rounded-4 overflow-hidden">
+                            <div class="card-image">
+                                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23f0f0f0' width='200' height='200'/><text x='50%' y='50%' font-size='60' text-anchor='middle' dominant-baseline='middle'>🍔</text></svg>" class="img-fluid" alt="Deluxe Burger">
+                            </div>
+                            <div class="card-body bg-dark text-white">
+                                <h5 class="card-title fw-bold">Deluxe Burger</h5>
+                                <p class="card-text text-light">Double patty with bacon and special sauce.</p>
+                            </div>
+                            <div class="card-footer bg-dark text-white d-flex justify-content-between align-items-center border-0">
+                                <span class="fs-5">$15.99</span>
+                                <button class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-basket3-fill fs-5 text-light"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col">
+                        <div class="card bg-light shadow-sm border-0 rounded-4 overflow-hidden">
+                            <div class="card-image">
+                                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23f0f0f0' width='200' height='200'/><text x='50%' y='50%' font-size='60' text-anchor='middle' dominant-baseline='middle'>🍔</text></svg>" class="img-fluid" alt="Spicy Burger">
+                            </div>
+                            <div class="card-body bg-dark text-white">
+                                <h5 class="card-title fw-bold">Spicy Burger</h5>
+                                <p class="card-text text-light">Fire-roasted with jalapeños and hot sauce.</p>
+                            </div>
+                            <div class="card-footer bg-dark text-white d-flex justify-content-between align-items-center border-0">
+                                <span class="fs-5">$13.99</span>
+                                <button class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-basket3-fill fs-5 text-light"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-pane fade" id="pills-pizza-pane" role="tabpanel" aria-labelledby="pills-pizza">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    <div class="col">
+                        <div class="card bg-light shadow-sm border-0 rounded-4 overflow-hidden">
+                            <div class="card-image">
+                                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23f0f0f0' width='200' height='200'/><text x='50%' y='50%' font-size='60' text-anchor='middle' dominant-baseline='middle'>🍕</text></svg>" class="img-fluid" alt="Margherita">
+                            </div>
+                            <div class="card-body bg-dark text-white">
+                                <h5 class="card-title fw-bold">Margherita</h5>
+                                <p class="card-text text-light">Classic Italian pizza with mozzarella and basil.</p>
+                            </div>
+                            <div class="card-footer bg-dark text-white d-flex justify-content-between align-items-center border-0">
+                                <span class="fs-5">$14.99</span>
+                                <button class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-basket3-fill fs-5 text-light"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col">
+                        <div class="card bg-light shadow-sm border-0 rounded-4 overflow-hidden">
+                            <div class="card-image">
+                                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23f0f0f0' width='200' height='200'/><text x='50%' y='50%' font-size='60' text-anchor='middle' dominant-baseline='middle'>🍕</text></svg>" class="img-fluid" alt="Pepperoni">
+                            </div>
+                            <div class="card-body bg-dark text-white">
+                                <h5 class="card-title fw-bold">Pepperoni</h5>
+                                <p class="card-text text-light">Loaded with pepperoni and extra cheese.</p>
+                            </div>
+                            <div class="card-footer bg-dark text-white d-flex justify-content-between align-items-center border-0">
+                                <span class="fs-5">$16.99</span>
+                                <button class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-basket3-fill fs-5 text-light"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col">
+                        <div class="card bg-light shadow-sm border-0 rounded-4 overflow-hidden">
+                            <div class="card-image">
+                                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23f0f0f0' width='200' height='200'/><text x='50%' y='50%' font-size='60' text-anchor='middle' dominant-baseline='middle'>🍕</text></svg>" class="img-fluid" alt="Veggie">
+                            </div>
+                            <div class="card-body bg-dark text-white">
+                                <h5 class="card-title fw-bold">Veggie Special</h5>
+                                <p class="card-text text-light">Fresh vegetables on crispy crust.</p>
+                            </div>
+                            <div class="card-footer bg-dark text-white d-flex justify-content-between align-items-center border-0">
+                                <span class="fs-5">$13.99</span>
+                                <button class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-basket3-fill fs-5 text-light"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-pane fade" id="pills-dessert-pane" role="tabpanel" aria-labelledby="pills-dessert">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    <div class="col">
+                        <div class="card bg-light shadow-sm border-0 rounded-4 overflow-hidden">
+                            <div class="card-image">
+                                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23f0f0f0' width='200' height='200'/><text x='50%' y='50%' font-size='60' text-anchor='middle' dominant-baseline='middle'>🍰</text></svg>" class="img-fluid" alt="Chocolate Cake">
+                            </div>
+                            <div class="card-body bg-dark text-white">
+                                <h5 class="card-title fw-bold">Chocolate Cake</h5>
+                                <p class="card-text text-light">Rich and decadent chocolate layer cake.</p>
+                            </div>
+                            <div class="card-footer bg-dark text-white d-flex justify-content-between align-items-center border-0">
+                                <span class="fs-5">$8.99</span>
+                                <button class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-basket3-fill fs-5 text-light"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col">
+                        <div class="card bg-light shadow-sm border-0 rounded-4 overflow-hidden">
+                            <div class="card-image">
+                                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23f0f0f0' width='200' height='200'/><text x='50%' y='50%' font-size='60' text-anchor='middle' dominant-baseline='middle'>🍨</text></svg>" class="img-fluid" alt="Ice Cream">
+                            </div>
+                            <div class="card-body bg-dark text-white">
+                                <h5 class="card-title fw-bold">Ice Cream</h5>
+                                <p class="card-text text-light">Creamy vanilla ice cream with sprinkles.</p>
+                            </div>
+                            <div class="card-footer bg-dark text-white d-flex justify-content-between align-items-center border-0">
+                                <span class="fs-5">$6.99</span>
+                                <button class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-basket3-fill fs-5 text-light"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col">
+                        <div class="card bg-light shadow-sm border-0 rounded-4 overflow-hidden">
+                            <div class="card-image">
+                                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23f0f0f0' width='200' height='200'/><text x='50%' y='50%' font-size='60' text-anchor='middle' dominant-baseline='middle'>🍪</text></svg>" class="img-fluid" alt="Cookies">
+                            </div>
+                            <div class="card-body bg-dark text-white">
+                                <h5 class="card-title fw-bold">Cookies</h5>
+                                <p class="card-text text-light">Fresh baked chocolate chip cookies.</p>
+                            </div>
+                            <div class="card-footer bg-dark text-white d-flex justify-content-between align-items-center border-0">
+                                <span class="fs-5">$5.99</span>
+                                <button class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-basket3-fill fs-5 text-light"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-center mt-5">
+            <a href="#" class="btn btn-warning text-light py-2 px-5 rounded-pill">View More</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about-section" class="bg-dark text-white" style="min-height: 70vh;">
+        <div class="container py-5">
+            <div class="row align-items-center g-4">
+                <div class="col-12 col-md-6 text-center order-2 order-md-1">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><rect fill='%23333' width='300' height='300'/><text x='50%' y='50%' font-size='100' text-anchor='middle' dominant-baseline='middle'>🍔</text></svg>" class="img-fluid" style="max-width: 300px;" alt="About Us">
+                </div>
+                <div class="col-12 col-md-6 order-1 order-md-2">
+                    <h2 class="display-5 fw-
